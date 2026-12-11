@@ -1,3 +1,5 @@
 .vim/bundle/
 *.plist
 .viminfo
+.DS_Store
+.netrwhist

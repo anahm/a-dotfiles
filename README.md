@@ -11,7 +11,8 @@ Personal dotfiles for macOS. Covers zsh, vim, and git config.
 | `.vimrc` | Vim config — vim-plug, NERDTree, CtrlP, syntax/style settings |
 | `.gitconfig` | Git aliases, delta as pager, editor config |
 | `.vim/` | Vim runtime (autoload only — plugins installed locally, not committed) |
-| `iterm2/` | iTerm2 color schemes (Smyck, Solarized Dark) |
+| `.config/ghostty/config` | Ghostty terminal settings |
+| `Smyck.itermcolors`, `Solarized Dark.itermcolors` | iTerm2 color schemes |
 
 ## Setup on a new machine
 
@@ -34,16 +35,21 @@ ln -s "$PWD/.config/ghostty/config" ~/.config/ghostty/config
 ```bash
 # Core
 brew install git
+brew install gh
 
 # Git pager
 brew install git-delta
 
 # Modern CLI tools
 brew install eza bat ripgrep fd zoxide fzf
+brew install ruff
 
 # Prompt
 brew install starship
 ```
+
+The shell config skips optional tools that are not installed. `mvim` is used
+as the local editor when available; otherwise it falls back to `vim`.
 
 ### 3. Install Zsh plugin manager (Antidote)
 
@@ -65,4 +71,5 @@ Starship, zoxide, and fzf initialize on first shell load. Nothing else needed.
 
 ## iTerm2 color schemes
 
-Import via iTerm2 → Settings → Profiles → Colors → Color Presets → Import. Files are in `iterm2/`.
+Import via iTerm2 → Settings → Profiles → Colors → Color Presets → Import.
+The `.itermcolors` files are in the repository root.

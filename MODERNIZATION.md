@@ -158,9 +158,10 @@ Solid macOS developer setup from roughly 2020-2022 era. Good bones (tmux, vim, g
 | `mxw/vim-jsx` | Archived/unmaintained | **Remove** |
 
 **Ruff** replaces both black and autopep8 — faster, actively maintained, linter + formatter in one. No plugin needed; use an external command mapping:
-- [ ] Install: `brew install ruff`
-- [ ] Remove `psf/black`, `tell-k/vim-autopep8`, their config blocks, and `<leader>ap` mapping from `.vimrc`
-- [ ] Add to `.vimrc`: `nnoremap <leader>rf :w<CR>:!ruff format %<CR><CR>`
+- [x] Remove the deprecated Black and autopep8 plugins and their old config
+- [x] Add `nnoremap <leader>rf :w<CR>:!ruff format %<CR><CR>` to `.vimrc`
+
+Install Ruff per machine with `brew install ruff` (also listed in `README.md`).
 
 ---
 

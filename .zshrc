@@ -13,7 +13,8 @@ fi
 
 # Antidote + plugin bundle list
 export ANTIDOTE_HOME="$HOME/.antidote"
-export ANTIDOTE_PLUGINS_FILE="$HOME/Documents/Code/a-dotfiles/.zsh_plugins.txt"
+DOTFILES_DIR="${${(%):-%x}:A:h}"
+export ANTIDOTE_PLUGINS_FILE="$DOTFILES_DIR/.zsh_plugins.txt"
 autoload -Uz compinit
 compinit
 if [[ -f "$ANTIDOTE_HOME/antidote.zsh" && -f "$ANTIDOTE_PLUGINS_FILE" ]]; then
@@ -24,8 +25,10 @@ fi
 # Preferred editor for local and remote sessions
 if [[ -n $SSH_CONNECTION ]]; then
   export EDITOR='vim'
+elif command -v mvim >/dev/null 2>&1; then
+  export EDITOR='mvim -f'
 else
-  export EDITOR='mvim'
+  export EDITOR='vim'
 fi
 
 
@@ -38,14 +41,20 @@ if ! command -v codex >/dev/null 2>&1 && [ -x /opt/homebrew/bin/codex ]; then
 fi
 
 # Starship prompt
-eval "$(starship init zsh)"
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init zsh)"
+fi
 
 # Modern CLI tools
 alias ls='eza --icons'
 alias ll='eza -la --icons'
 alias cat='bat'
-eval "$(zoxide init zsh)"
-source <(fzf --zsh)
+if command -v zoxide >/dev/null 2>&1; then
+  eval "$(zoxide init zsh)"
+fi
+if command -v fzf >/dev/null 2>&1; then
+  source <(fzf --zsh)
+fi
 
 # Other keyboard shortcuts
 alias claude-mcp="open ~/Library/Application\ Support/Claude/claude_desktop_config.json"
